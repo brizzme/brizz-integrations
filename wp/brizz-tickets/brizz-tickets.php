@@ -3,7 +3,7 @@
  * Plugin Name:       Brizz Tickets
  * Plugin URI:        https://brizz.me/host-an-event
  * Description:       Sell tickets for your Brizz events on your own WordPress site — a block and a shortcode that show your event cards and open the Brizz checkout.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Brizz
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BRIZZ_TICKETS_VERSION', '1.0.0' );
+define( 'BRIZZ_TICKETS_VERSION', '1.0.1' );
 define( 'BRIZZ_TICKETS_FILE', __FILE__ );
 define( 'BRIZZ_TICKETS_DIR', plugin_dir_path( __FILE__ ) );
 

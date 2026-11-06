@@ -18,7 +18,7 @@ final class Brizz_Tickets_Settings {
 
 	const PAGE  = 'brizz-tickets';
 	const GROUP = 'brizz_tickets';
-	const EMBED_PAGE = 'https://brizz.me/my-events/embed';
+	const EMBED_PAGE = 'https://brizz.me/settings/events/embed';
 
 	public static function boot() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );

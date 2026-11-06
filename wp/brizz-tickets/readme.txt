@@ -4,7 +4,7 @@ Tags: tickets, events, checkout, embed, brizz
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,9 @@ To Brizz, through Stripe, exactly as for tickets sold on brizz.me. Your payout a
 This plugin loads the Brizz checkout widget script from `https://brizz.me/widget/v1/checkout.js` on pages where a Brizz Tickets block or shortcode is used. The script runs in the visitor's browser, connects to `https://api.brizz.me` to load your event cards and start a checkout, and opens the checkout from `https://brizz.me` in an overlay. The visitor's browser therefore sends requests to brizz.me and api.brizz.me, as it would on any site embedding Brizz; the page's address is sent so Brizz can confirm the site is on your allowed list. Brizz's terms and privacy policy apply: https://brizz.me/terms and https://brizz.me/privacy
 
 == Changelog ==
+
+= 1.0.1 =
+* The settings page's "Open Embed on your site" button goes to the page's new address on Brizz, brizz.me/settings/events/embed.
 
 = 1.0.0 =
 * First release: block, shortcode, settings page with snippet paste and the exact host to list on Brizz.
