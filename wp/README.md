@@ -40,7 +40,7 @@ The widget contract the renderer implements lives in
 ```bash
 composer install            # phpunit only; no lockfile is committed
 composer test
-bin/build-zip.sh            # dist/brizz-tickets-1.0.0.zip
+bin/build-zip.sh            # dist/brizz-tickets-<version>.zip
 ```
 
 Manual check on a WordPress: upload the zip, activate, Settings → Brizz
@@ -50,7 +50,7 @@ not run in the editor).
 
 ## Release
 
-1. Bump `Version:` in `brizz-tickets/brizz-tickets.php`, `Stable tag:` and the changelog in `readme.txt`, and `version` in `blocks/tickets/block.json`.
+1. Bump `Version:` in `brizz-tickets/brizz-tickets.php`, `Stable tag:` and the changelog in `readme.txt`, and `version` in `blocks/tickets/block.json` and `blocks/tickets/editor.asset.php`.
 2. `composer test && bin/build-zip.sh`.
 3. Tag `wp-v<version>` (the folder prefix keeps this tag stream apart from other integrations), push, and attach the zip to a GitHub Release — the Brizz embed page links to the repo's releases page.
 4. WordPress.org directory submission (one-click install + auto-updates for organisers) is the owner's call; `readme.txt` is written to pass review.

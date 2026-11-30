@@ -51,6 +51,10 @@ final class Brizz_Tickets_Renderer {
 			$selector = array( 'event' => $event );
 		} elseif ( $organiser ) {
 			$selector = array( 'organiser' => $organiser );
+		} elseif ( self::given( $atts, 'events' ) || self::given( $atts, 'event' ) || self::given( $atts, 'organiser' ) ) {
+			// An id was given but none is valid: show nothing rather than the
+			// settings default, which would be a different event than asked for.
+			return null;
 		} else {
 			// From settings: the organiser (all upcoming events) is the
 			// paste-once default; a single event is the fallback.
@@ -79,7 +83,13 @@ final class Brizz_Tickets_Renderer {
 		}
 
 		$label = trim( strip_tags( (string) ( isset( $atts['label'] ) ? $atts['label'] : '' ) ) );
-		if ( strlen( $label ) > self::LABEL_MAX ) {
+		// Cut by characters: a byte cut can split a letter, and esc_attr()
+		// turns invalid UTF-8 into an empty label.
+		if ( function_exists( 'mb_substr' ) ) {
+			if ( mb_strlen( $label, 'UTF-8' ) > self::LABEL_MAX ) {
+				$label = mb_substr( $label, 0, self::LABEL_MAX, 'UTF-8' );
+			}
+		} elseif ( strlen( $label ) > self::LABEL_MAX ) {
 			$label = substr( $label, 0, self::LABEL_MAX );
 		}
 
@@ -151,6 +161,11 @@ final class Brizz_Tickets_Renderer {
 		}
 
 		return $found;
+	}
+
+	/** @return bool  whether the attribute was given at all (blank counts as not given). */
+	private static function given( array $atts, $key ) {
+		return isset( $atts[ $key ] ) && '' !== trim( (string) $atts[ $key ] );
 	}
 
 	/** @return string  the lower-cased uuid, or '' when it is not one. */

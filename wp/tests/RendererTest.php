@@ -59,6 +59,31 @@ final class RendererTest extends TestCase {
 		$this->assertSame( '', Brizz_Tickets_Renderer::html( array( 'event' => 'not-a-uuid', 'organiser' => '<script>' ) ) );
 	}
 
+	public function test_a_malformed_id_shows_nothing_instead_of_the_settings_default(): void {
+		$defaults = array( 'organiser' => self::ORG, 'mode' => 'card' );
+		$this->assertSame( '', Brizz_Tickets_Renderer::html( array( 'event' => 'not-a-uuid' ), $defaults ) );
+		$this->assertSame( '', Brizz_Tickets_Renderer::html( array( 'organiser' => self::ORG . 'x' ), array( 'event' => self::EV1 ) ) );
+		$this->assertSame( '', Brizz_Tickets_Renderer::html( array( 'events' => 'nonsense, more' ), $defaults ) );
+		// Empty or blank values are "not given": the default still applies.
+		$this->assertStringContainsString( 'data-organiser="' . self::ORG . '"', Brizz_Tickets_Renderer::html( array( 'event' => '', 'events' => '  ', 'organiser' => '' ), $defaults ) );
+		// A junk list next to a valid event still renders the event.
+		$this->assertStringContainsString( 'data-event-uuid="' . self::EV1 . '"', Brizz_Tickets_Renderer::html( array( 'events' => 'nonsense', 'event' => self::EV1 ), $defaults ) );
+	}
+
+	public function test_a_long_label_is_cut_by_characters_not_bytes(): void {
+		// 31 characters, 61 bytes: a byte cut at 60 would split the last 'ä'.
+		$short = 'x' . str_repeat( 'ä', 30 );
+		$this->assertStringContainsString( 'data-label="' . $short . '"', Brizz_Tickets_Renderer::html( array( 'event' => self::EV1, 'mode' => 'button', 'label' => $short ) ) );
+
+		$long = Brizz_Tickets_Renderer::normalise( array( 'event' => self::EV1, 'mode' => 'button', 'label' => 'x' . str_repeat( 'ä', 70 ) ) )['label'];
+		$this->assertSame( 'x' . str_repeat( 'ä', 59 ), $long );
+		$this->assertTrue( mb_check_encoding( $long, 'UTF-8' ) );
+		$this->assertStringContainsString( 'data-label="' . $long . '"', Brizz_Tickets_Renderer::html( array( 'event' => self::EV1, 'mode' => 'button', 'label' => 'x' . str_repeat( 'ä', 70 ) ) ) );
+
+		$sixty = str_repeat( 'ab', 30 );
+		$this->assertSame( $sixty, Brizz_Tickets_Renderer::normalise( array( 'event' => self::EV1, 'mode' => 'button', 'label' => $sixty ) )['label'] );
+	}
+
 	public function test_uuids_are_lower_cased_and_validated_and_a_list_is_capped_at_ten(): void {
 		$this->assertSame( self::EV1, Brizz_Tickets_Renderer::uuid( ' ' . strtoupper( self::EV1 ) . ' ' ) );
 		$this->assertSame( '', Brizz_Tickets_Renderer::uuid( self::EV1 . 'x' ) );
@@ -97,6 +122,15 @@ final class RendererTest extends TestCase {
 		$this->assertStringContainsString( 'data-organiser="' . self::ORG . '"', $html );
 		$this->assertStringNotContainsString( 'data-label', $html );
 		$this->assertSame( array( 'brizz-checkout-loader' ), $GLOBALS['brizz_test_enqueued'] );
+	}
+
+	public function test_a_shortcode_with_a_mistyped_event_tells_an_editor_and_loads_nothing(): void {
+		$GLOBALS['brizz_test_options']['brizz_tickets_options'] = array( 'organiser' => self::ORG, 'mode' => 'card' );
+		$GLOBALS['brizz_test_can_edit'] = true;
+		$html = Brizz_Tickets_Plugin::shortcode( array( 'event' => 'not-a-uuid' ) );
+		$this->assertStringContainsString( 'nothing to show yet', $html );
+		$this->assertStringNotContainsString( 'data-organiser', $html );
+		$this->assertSame( array(), $GLOBALS['brizz_test_enqueued'] );
 	}
 
 	public function test_the_block_maps_its_source_to_the_same_renderer_and_wraps_it(): void {
@@ -138,6 +172,25 @@ final class RendererTest extends TestCase {
 		$cleared = Brizz_Tickets_Settings::sanitize( array( 'snippet' => '', 'clear' => '1', 'mode' => 'card' ) );
 		$this->assertSame( '', $cleared['organiser'] );
 		$this->assertSame( '', $cleared['event'] );
+	}
+
+	public function test_the_first_save_survives_wordpress_sanitising_twice(): void {
+		// update_option() on a missing option sanitises, then add_option()
+		// sanitises the result again — with the store still empty.
+		$once  = Brizz_Tickets_Settings::sanitize( array( 'snippet' => '<div data-brizz-checkout data-organiser="' . self::ORG . '"></div>', 'mode' => 'button' ) );
+		$twice = Brizz_Tickets_Settings::sanitize( $once );
+		$this->assertSame( array( 'organiser' => self::ORG, 'event' => '', 'mode' => 'button' ), $twice );
+
+		$event = Brizz_Tickets_Settings::sanitize( Brizz_Tickets_Settings::sanitize( array( 'snippet' => 'data-event-uuid="' . self::EV1 . '"', 'mode' => 'card' ) ) );
+		$this->assertSame( array( 'organiser' => '', 'event' => self::EV1, 'mode' => 'card' ), $event );
+	}
+
+	public function test_a_stored_shape_input_keeps_only_valid_ids(): void {
+		$GLOBALS['brizz_test_options']['brizz_tickets_options'] = array( 'organiser' => self::ORG, 'event' => '', 'mode' => 'card' );
+		$this->assertSame(
+			array( 'organiser' => '', 'event' => self::EV1, 'mode' => 'card' ),
+			Brizz_Tickets_Settings::sanitize( array( 'organiser' => '<script>', 'event' => self::EV1, 'mode' => 'card' ) )
+		);
 	}
 
 	public function test_a_paste_that_is_not_a_snippet_is_refused_with_a_message_and_changes_nothing(): void {

@@ -7,7 +7,7 @@ tests and release tags; nothing here deploys to a Brizz server.
 
 | Folder | What | Status | Release tag |
 |---|---|---|---|
-| [`wp/`](wp/) | **Brizz Tickets** WordPress plugin — block + `[brizz_tickets]` shortcode over the checkout widget, settings that read the pasted snippet and name the exact host to list on Brizz | v1.0.0 built 2026-10-22 | `wp-v<version>`; the zip is the release asset |
+| [`wp/`](wp/) | **Brizz Tickets** WordPress plugin — block + `[brizz_tickets]` shortcode over the checkout widget, settings that read the pasted snippet and name the exact host to list on Brizz | v1.0.2 on `main` (2026-11-30); only `wp-v1.0.0` is tagged and no GitHub Release exists yet | `wp-v<version>`; the zip is the release asset |
 
 Planned, not started: Shopify (Custom Liquid block → app), Wix, Squarespace.
 The embed itself — the two-line snippet every platform can paste — is in

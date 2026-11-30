@@ -66,6 +66,14 @@ final class Brizz_Tickets_Settings {
 			'event'     => isset( $current['event'] ) ? Brizz_Tickets_Renderer::uuid( $current['event'] ) : '',
 			'mode'      => 'card',
 		);
+		// The form always posts "snippet", so without it (and without "clear")
+		// this is the stored shape coming back: on a new site update_option()
+		// sanitises, then add_option() sanitises that result again while the
+		// store is still empty. Keep its own ids, or the first save is lost.
+		if ( ! array_key_exists( 'snippet', $input ) && ! array_key_exists( 'clear', $input ) ) {
+			$out['organiser'] = Brizz_Tickets_Renderer::uuid( isset( $input['organiser'] ) ? $input['organiser'] : '' );
+			$out['event']     = Brizz_Tickets_Renderer::uuid( isset( $input['event'] ) ? $input['event'] : '' );
+		}
 
 		$snippet = isset( $input['snippet'] ) ? (string) $input['snippet'] : '';
 		if ( '' !== trim( $snippet ) ) {

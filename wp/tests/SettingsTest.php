@@ -24,5 +24,17 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( $v[1], $const[1] );
 		$this->assertSame( $v[1], $tag[1] );
 		$this->assertSame( $v[1], $block['version'] );
+		$this->assertFileExists( $root . '/blocks/tickets/editor.asset.php' );
+		$this->assertSame( $v[1], ( require $root . '/blocks/tickets/editor.asset.php' )['version'] );
+	}
+
+	public function test_the_block_editor_script_declares_its_dependencies(): void {
+		$file = dirname( __DIR__ ) . '/brizz-tickets/blocks/tickets/editor.asset.php';
+		$this->assertFileExists( $file );
+		$asset = require $file;
+		$this->assertIsArray( $asset );
+		$deps = $asset['dependencies'];
+		sort( $deps );
+		$this->assertSame( array( 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-element', 'wp-i18n' ), $deps );
 	}
 }
