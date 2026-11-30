@@ -16,6 +16,8 @@ points — the site list is an exact host match; the only visible error is
 widget's server side: `brizz_stack/docs/specs/BRIZZ_CHECKOUT_WIDGET_OPS_HANDOFF.md`
 §8–§9.
 
+**Installing it on a site:** [`INSTALL.md`](INSTALL.md), written for the organiser or their web person.
+
 ## Layout
 
 ```
@@ -52,5 +54,5 @@ not run in the editor).
 
 1. Bump `Version:` in `brizz-tickets/brizz-tickets.php`, `Stable tag:` and the changelog in `readme.txt`, and `version` in `blocks/tickets/block.json` and `blocks/tickets/editor.asset.php`.
 2. `composer test && bin/build-zip.sh`.
-3. Tag `wp-v<version>` (the folder prefix keeps this tag stream apart from other integrations), push, and attach the zip to a GitHub Release — the Brizz embed page links to the repo's releases page.
+3. Tag `wp-v<version>` (the folder prefix keeps this tag stream apart from other integrations), push, and attach the zip to a GitHub Release — the Brizz embed page links to the repo's releases page. Put the steps of [`INSTALL.md`](INSTALL.md) in the release notes, and update the version in its step 1.
 4. WordPress.org directory submission (one-click install + auto-updates for organisers) is the owner's call; `readme.txt` is written to pass review.
