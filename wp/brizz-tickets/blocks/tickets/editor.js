@@ -49,6 +49,19 @@
 			var set = props.setAttributes;
 			var blockProps = useBlockProps( { className: 'brizz-tickets-editor' } );
 			var needsOne = a.source === 'event' || a.source === 'organiser';
+			// Event details stands for one event. The editor is not told whether
+			// the settings default is one event, so "From settings" offers it too
+			// and the renderer shows the card grid when the default is all events.
+			var canDetail = a.source === 'event' || a.source === 'default';
+			var layouts = [
+				{ label: __( 'Default from settings', 'brizz-tickets' ), value: '' },
+				{ label: __( 'Card', 'brizz-tickets' ), value: 'card' },
+				{ label: __( 'Card grid', 'brizz-tickets' ), value: 'card-grid' },
+				{ label: __( 'Button', 'brizz-tickets' ), value: 'button' },
+			];
+			if ( canDetail ) {
+				layouts.push( { label: __( 'Event details', 'brizz-tickets' ), value: 'details' } );
+			}
 
 			return el(
 				Fragment,
@@ -72,7 +85,7 @@
 						} ),
 						needsOne && el( TextControl, {
 							label: a.source === 'event' ? __( 'Event id', 'brizz-tickets' ) : __( 'Organiser id', 'brizz-tickets' ),
-							help: __( 'From brizz.me → Embed on your site: the value of data-event-uuid or data-organiser in the snippet.', 'brizz-tickets' ),
+							help: __( 'From brizz.me → Tickets on your site: the value of data-event-uuid or data-organiser in the snippet.', 'brizz-tickets' ),
 							value: a.uuid,
 							onChange: function ( v ) { set( { uuid: v.trim() } ); },
 						} ),
@@ -89,12 +102,7 @@
 						el( SelectControl, {
 							label: __( 'Layout', 'brizz-tickets' ),
 							value: a.mode,
-							options: [
-								{ label: __( 'Default from settings', 'brizz-tickets' ), value: '' },
-								{ label: __( 'Card', 'brizz-tickets' ), value: 'card' },
-								{ label: __( 'Card grid', 'brizz-tickets' ), value: 'card-grid' },
-								{ label: __( 'Button', 'brizz-tickets' ), value: 'button' },
-							],
+							options: layouts,
 							onChange: function ( v ) { set( { mode: v } ); },
 						} ),
 						a.mode === 'button' && el( TextControl, {

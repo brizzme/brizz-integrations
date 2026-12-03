@@ -94,7 +94,7 @@ final class Brizz_Tickets_Settings {
 				add_settings_error(
 					self::GROUP,
 					'brizz_tickets_snippet',
-					__( 'That does not look like a Brizz snippet. Copy it from brizz.me → My Events → Embed on your site.', 'brizz-tickets' )
+					__( 'That does not look like a Brizz snippet. Copy it from brizz.me → My Events → Tickets on your site.', 'brizz-tickets' )
 				);
 			}
 		}
@@ -146,7 +146,7 @@ final class Brizz_Tickets_Settings {
 				<?php endforeach; ?>
 			</ul>
 			<p>
-				<a class="button" href="<?php echo esc_url( self::EMBED_PAGE ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Embed on your site at brizz.me', 'brizz-tickets' ); ?></a>
+				<a class="button" href="<?php echo esc_url( self::EMBED_PAGE ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Tickets on your site at brizz.me', 'brizz-tickets' ); ?></a>
 				<span class="description" style="margin-left: 8px;"><?php esc_html_e( 'If visitors see “Tickets are currently unavailable”, the host is missing there — the page lists the sites it was tried from.', 'brizz-tickets' ); ?></span>
 			</p>
 
@@ -171,7 +171,7 @@ final class Brizz_Tickets_Settings {
 						<th scope="row"><label for="brizz-tickets-snippet"><?php esc_html_e( 'Paste your snippet from Brizz', 'brizz-tickets' ); ?></label></th>
 						<td>
 							<textarea id="brizz-tickets-snippet" name="<?php echo esc_attr( $name ); ?>[snippet]" rows="3" class="large-text code" placeholder='<div data-brizz-checkout data-organiser="…" data-mode="card-grid"></div>'></textarea>
-							<p class="description"><?php esc_html_e( 'From brizz.me → My Events → Embed on your site (all events), or an event\'s dashboard → Embed (one event). We only keep the id inside it.', 'brizz-tickets' ); ?></p>
+							<p class="description"><?php esc_html_e( 'From brizz.me → My Events → Tickets on your site (all events), or an event\'s dashboard → Tickets on your site (one event). We only keep the id inside it.', 'brizz-tickets' ); ?></p>
 							<?php if ( '' !== $organiser || '' !== $event ) : ?>
 								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[clear]" value="1"> <?php esc_html_e( 'Clear the current default', 'brizz-tickets' ); ?></label>
 							<?php endif; ?>
@@ -195,6 +195,7 @@ final class Brizz_Tickets_Settings {
 			<p><code>[brizz_tickets]</code> <span class="description"><?php esc_html_e( 'shows the default above;', 'brizz-tickets' ); ?></span>
 				<code>[brizz_tickets event="…" mode="button" label="Get tickets"]</code> <span class="description"><?php esc_html_e( 'one event as a button;', 'brizz-tickets' ); ?></span>
 				<code>[brizz_tickets events="a,b,c"]</code> <span class="description"><?php esc_html_e( 'a hand-picked set.', 'brizz-tickets' ); ?></span></p>
+			<p><?php esc_html_e( 'The tickets show only on the pages where you add the block or shortcode, not across your whole site. Open that page to see them; the editor shows a placeholder.', 'brizz-tickets' ); ?></p>
 			<p class="description"><?php esc_html_e( 'The cards and the checkout appear on the published page, not in the editor. Payments are handled by Brizz and Stripe; every sale shows in your Brizz dashboard.', 'brizz-tickets' ); ?></p>
 		</div>
 		<?php

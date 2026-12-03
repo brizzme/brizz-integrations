@@ -28,6 +28,24 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( $v[1], ( require $root . '/blocks/tickets/editor.asset.php' )['version'] );
 	}
 
+	/**
+	 * brizz.me renamed the page "Embed on your site" to "Tickets on your
+	 * site" (2026-12-02; its address did not change). An organiser who
+	 * installed the plugin looked at the home page and saw nothing, so the
+	 * settings say the tickets show only where the block is placed.
+	 */
+	public function test_the_plugin_uses_the_page_name_brizz_shows_and_says_where_tickets_appear(): void {
+		$root     = dirname( __DIR__ ) . '/brizz-tickets';
+		$settings = (string) file_get_contents( $root . '/includes/class-brizz-tickets-settings.php' );
+		$editor   = (string) file_get_contents( $root . '/blocks/tickets/editor.js' );
+		foreach ( array( $settings, $editor ) as $source ) {
+			$this->assertStringNotContainsString( 'Embed on your site', $source );
+			$this->assertStringContainsString( 'Tickets on your site', $source );
+		}
+		$this->assertStringContainsString( 'Open Tickets on your site at brizz.me', $settings );
+		$this->assertStringContainsString( 'The tickets show only on the pages where you add the block or shortcode, not across your whole site.', $settings );
+	}
+
 	public function test_the_block_editor_script_declares_its_dependencies(): void {
 		$file = dirname( __DIR__ ) . '/brizz-tickets/blocks/tickets/editor.asset.php';
 		$this->assertFileExists( $file );

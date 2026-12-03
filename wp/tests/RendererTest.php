@@ -45,6 +45,67 @@ final class RendererTest extends TestCase {
 		$this->assertStringContainsString( 'data-mode="card-grid"', $html );
 	}
 
+	/**
+	 * "Event details" shows one event's full page in place of a card
+	 * (WIDGET_SINGLE_FLOW_PLAN.md, round 4). The backend refuses it unless
+	 * exactly one event is named, so the renderer emits it only with
+	 * data-event-uuid and otherwise falls back to the card grid.
+	 */
+	public function test_event_details_is_emitted_for_one_event(): void {
+		$this->assertSame(
+			'<div class="brizz-tickets" data-brizz-checkout data-event-uuid="' . self::EV1 . '" data-mode="details"></div>',
+			Brizz_Tickets_Renderer::html( array( 'event' => self::EV1, 'mode' => 'Details', 'label' => 'not a button' ) )
+		);
+		// The settings default is one event: the block on "From settings" gets details too.
+		$this->assertSame(
+			'<div class="brizz-tickets" data-brizz-checkout data-event-uuid="' . self::EV1 . '" data-mode="details"></div>',
+			Brizz_Tickets_Renderer::html( array( 'mode' => 'details' ), array( 'event' => self::EV1 ) )
+		);
+	}
+
+	public function test_event_details_with_an_organiser_falls_back_to_the_card_grid(): void {
+		$this->assertSame(
+			'<div class="brizz-tickets" data-brizz-checkout data-organiser="' . self::ORG . '" data-mode="card-grid"></div>',
+			Brizz_Tickets_Renderer::html( array( 'organiser' => self::ORG, 'mode' => 'details' ) )
+		);
+		// The settings default is the organiser: same fallback.
+		$this->assertStringContainsString(
+			'data-organiser="' . self::ORG . '" data-mode="card-grid"',
+			Brizz_Tickets_Renderer::html( array( 'mode' => 'details' ), array( 'organiser' => self::ORG ) )
+		);
+	}
+
+	public function test_event_details_with_several_events_falls_back_to_the_card_grid(): void {
+		$this->assertSame(
+			'<div class="brizz-tickets" data-brizz-checkout data-event-uuids="' . self::EV1 . ',' . self::EV2 . '" data-mode="card-grid"></div>',
+			Brizz_Tickets_Renderer::html( array( 'events' => self::EV1 . ',' . self::EV2, 'mode' => 'details' ) )
+		);
+		// A list is never data-mode="details", even a list of one.
+		$this->assertStringContainsString(
+			'data-event-uuids="' . self::EV1 . '" data-mode="card-grid"',
+			Brizz_Tickets_Renderer::html( array( 'events' => self::EV1, 'mode' => 'details' ) )
+		);
+	}
+
+	public function test_the_shortcode_and_the_block_take_event_details_under_the_same_rule(): void {
+		$this->assertStringContainsString(
+			'data-event-uuid="' . self::EV1 . '" data-mode="details"',
+			Brizz_Tickets_Plugin::shortcode( array( 'event' => self::EV1, 'mode' => 'details' ) )
+		);
+		$this->assertStringContainsString(
+			'data-organiser="' . self::ORG . '" data-mode="card-grid"',
+			Brizz_Tickets_Plugin::shortcode( array( 'organiser' => self::ORG, 'mode' => 'details' ) )
+		);
+		$this->assertSame(
+			'<div class="wp-block-brizz-tickets"><div class="brizz-tickets" data-brizz-checkout data-event-uuid="' . self::EV1 . '" data-mode="details"></div></div>',
+			Brizz_Tickets_Plugin::render_block( array( 'source' => 'event', 'uuid' => self::EV1, 'mode' => 'details' ) )
+		);
+		$this->assertStringContainsString(
+			'data-event-uuids="' . self::EV1 . ',' . self::EV2 . '" data-mode="card-grid"',
+			Brizz_Tickets_Plugin::render_block( array( 'source' => 'events', 'uuids' => self::EV1 . ',' . self::EV2, 'mode' => 'details' ) )
+		);
+	}
+
 	public function test_an_explicit_selector_beats_the_settings_and_a_list_beats_one_event(): void {
 		$defaults = array( 'organiser' => self::ORG, 'mode' => 'button' );
 		$this->assertStringContainsString( 'data-event-uuid="' . self::EV1 . '"', Brizz_Tickets_Renderer::html( array( 'event' => self::EV1 ), $defaults ) );

@@ -6,7 +6,7 @@
  * contract with the Brizz loader (public/widget/v1/checkout.js in
  * brizz-website-v2):
  *
- *   <div data-brizz-checkout data-event-uuid="…"            data-mode="card|button">
+ *   <div data-brizz-checkout data-event-uuid="…"            data-mode="card|button|details">
  *   <div data-brizz-checkout data-event-uuids="a,b,c"       data-mode="card-grid|button">
  *   <div data-brizz-checkout data-organiser="<user uuid>"   data-mode="card-grid|button">
  *
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) && ! defined( 'BRIZZ_TICKETS_TESTING' ) ) {
 
 final class Brizz_Tickets_Renderer {
 
-	const MODES = array( 'card', 'button', 'card-grid' );
+	const MODES = array( 'card', 'button', 'card-grid', 'details' );
 
 	/** Lower-case RFC 4122 shape; Brizz issues v4 uuids. */
 	const UUID_PATTERN = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/';
@@ -79,6 +79,11 @@ final class Brizz_Tickets_Renderer {
 		// One card cannot show several events; the grid can, and so can the
 		// button (the checkout opens with a chooser).
 		if ( 'card' === $mode && ( isset( $selector['events'] ) || isset( $selector['organiser'] ) ) ) {
+			$mode = 'card-grid';
+		}
+		// Event details stands for exactly one event; the backend refuses it
+		// otherwise. A list (even of one) or the organiser gets the grid.
+		if ( 'details' === $mode && ! isset( $selector['event'] ) ) {
 			$mode = 'card-grid';
 		}
 

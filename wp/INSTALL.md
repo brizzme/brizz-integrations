@@ -12,54 +12,34 @@ Brizz dashboard.
 **Requirements:** WordPress 6.0 or newer, PHP 7.4 or newer, and a site served
 over `https://`.
 
-## 1. Get the plugin
+## 1. Install it
 
-Download `brizz-tickets-1.0.2.zip` from the release named **wp-v1.0.2** on
+Download `brizz-tickets-1.0.3.zip` from the release named **wp-v1.0.3** on
 
 https://github.com/brizzme/brizz-integrations/releases
 
-Leave the file zipped.
+and leave it zipped. In WordPress: **Plugins → Add New Plugin → Upload
+Plugin**, choose the zip, **Install Now**, then **Activate**. It isn't in the
+WordPress plugin search, so upload it.
 
-## 2. Install and activate
+## 2. Paste your snippet
 
-1. In WordPress admin, open **Plugins → Add New Plugin → Upload Plugin**.
-2. Choose the zip, press **Install Now**, then **Activate Plugin**.
-3. A new entry appears under **Settings → Brizz Tickets**.
+On brizz.me open **My Events → Tickets on your site**
+(https://brizz.me/settings/events/embed), list your site, copy the snippet.
+In WordPress: **Settings → Brizz Tickets**, paste it into "Paste your snippet
+from Brizz", **Save Changes**. It now says "All your upcoming events".
 
-## 3. Tell Brizz which site may show your tickets
+## 3. Add it to a page
 
-The checkout only loads on sites you have listed on Brizz, and the list is
-exact: `www.example.com` and `example.com` are two different entries.
+Open the page where the tickets should appear, or create one under
+**Pages → Add New Page**. Add the **Brizz Tickets** block, then **Publish**
+or **Update**. In Elementor, Divi, WPBakery or the classic editor, type
+`[brizz_tickets]` instead.
 
-1. In WordPress, open **Settings → Brizz Tickets**. Section 1 shows the exact
-   address, or addresses, of your site.
-2. On brizz.me, signed in as the organiser, open **Embed on your site**
-   (https://brizz.me/settings/events/embed, or the button on the plugin's
-   settings page).
-3. Under "Tell us where it will appear", add each address from step 1.
-4. Copy the code Brizz shows you.
+## 4. Open that page
 
-## 4. Paste the code into the plugin
-
-1. Back in **Settings → Brizz Tickets**, paste the code into
-   "Paste your snippet from Brizz".
-2. Choose the default layout (cards, or a "Get tickets" button).
-3. Press **Save Changes**. Section 2 now says "All your upcoming events" or
-   "One event".
-
-The plugin keeps only the id inside the code, nothing else.
-
-## 5. Put the tickets on a page
-
-Edit the page where the tickets should appear.
-
-- **Block editor:** add the block **Brizz Tickets**.
-- **Elementor, Divi, WPBakery, the classic editor:** add the shortcode
-  `[brizz_tickets]` (in Elementor, use the Shortcode widget).
-
-Save the page and open it as a visitor would. The cards appear on the
-published page. Inside the editor you only see a placeholder; that is
-expected.
+Click **View Page**. Your events show only on the pages where you added the
+block, not across the whole site, and not in the editor.
 
 ### Showing something other than the default
 
@@ -68,6 +48,7 @@ expected.
 | What you set in the settings | `[brizz_tickets]` |
 | One event as a card | `[brizz_tickets event="EVENT-ID"]` |
 | One event as a button | `[brizz_tickets event="EVENT-ID" mode="button" label="Get tickets"]` |
+| One event's full details on the page, with a Get tickets button | `[brizz_tickets event="EVENT-ID" mode="details"]` (one event only; with several it shows the cards) |
 | A hand-picked set, up to ten | `[brizz_tickets events="ID-1,ID-2,ID-3"]` |
 | All upcoming events of an organiser | `[brizz_tickets organiser="ORGANISER-ID"]` |
 
@@ -78,8 +59,8 @@ The ids are in the code Brizz gives you: the value of `data-event-uuid` or
 
 | What you see | What to do |
 |---|---|
-| "Tickets are currently unavailable" | The site's address is not on your list on Brizz. Open **Embed on your site** on brizz.me: "Seen on your sites" names the address that was tried. Press **Allow**, then reload your page. |
-| Nothing at all on the page | Sign in to WordPress and open the page again. If the plugin has nothing to show, it tells editors why in one line. Usually the code was not pasted yet (step 4), or an event id in a shortcode is mistyped. |
+| "Tickets are currently unavailable" | The site's address is not on your list on Brizz. Open **Tickets on your site** on brizz.me: "Seen on your sites" names the address that was tried. Press **Allow**, then reload your page. |
+| Nothing at all on the page | Sign in to WordPress and open the page again. If the plugin has nothing to show, it tells editors why in one line. Usually the code was not pasted yet (step 2), or an event id in a shortcode is mistyped. |
 | The placeholder in the editor, but no cards | That is the editor. Open the published page. |
 | The cards show for you but not for visitors | A caching plugin is still serving the old page. Clear its cache. |
 | A cookie or consent plugin blocks it | Allow the script `https://brizz.me/widget/v1/checkout.js` in that plugin. |
